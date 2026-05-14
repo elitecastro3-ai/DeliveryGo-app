@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeliveryGo — App Design | CodeCanvas Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #0B0F19;
+    --surface:  #111827;
+    --card:     #1C2539;
+    --blue:     #4F8EF7;
+    --blue-lt:  #7AABFF;
+    --orange:   #FF6B35;
+    --green:    #22C55E;
+    --white:    #F0F4FF;
+    --gray:     #6B7EA0;
+    --border:   rgba(79,142,247,0.15);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 6%;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(11,15,25,0.9);
+    backdrop-filter: blur(16px);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--orange);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .logo-text { font-weight: 700; font-size: 18px; }
+  .logo-text span { color: var(--orange); }
+
+  .nav-badge {
+    background: rgba(79,142,247,0.12);
+    border: 1px solid var(--border);
+    color: var(--blue-lt);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 100px 6% 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1300px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* Background grid */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(79,142,247,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,142,247,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,107,53,0.1);
+    border: 1px solid rgba(255,107,53,0.25);
+    color: var(--orange);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  .hero-title {
+    font-size: clamp(44px, 5.5vw, 72px);
+    font-weight: 700;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+
+  .hero-title .accent { color: var(--orange); }
+
+  .hero-desc {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--gray);
+    margin-bottom: 40px;
+    max-width: 420px;
+  }
+
+  .meta-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .meta-item {
+    background: var(--card);
+    padding: 20px;
+    text-align: center;
+  }
+
+  .meta-value {
+    font-family: 'Space Mono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .meta-label { font-size: 11px; color: var(--gray); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* ── Phone mockup ── */
+  .phones-area {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: -20px;
+    animation: fadeIn 0.8s ease both;
+  }
+
+  @keyframes fadeIn {
+    from { opacity:0; transform:translateY(20px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .phone {
+    width: 220px;
+    background: var(--surface);
+    border-radius: 40px;
+    border: 2px solid rgba(255,255,255,0.08);
+    padding: 14px;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phone-main {
+    transform: translateY(-20px);
+    z-index: 2;
+    box-shadow: 0 60px 120px rgba(0,0,0,0.8), 0 0 80px rgba(79,142,247,0.1);
+  }
+
+  .phone-secondary {
+    transform: translateY(20px) translateX(-30px) scale(0.88);
+    z-index: 1;
+    opacity: 0.7;
+  }
+
+  .phone-notch {
+    width: 60px; height: 8px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 4px;
+    margin: 0 auto 16px;
+  }
+
+  /* Screen content */
+  .screen-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .screen-greeting { font-size: 11px; color: var(--gray); }
+  .screen-name     { font-size: 14px; font-weight: 700; color: var(--white); }
+
+  .avatar-sm {
+    width: 32px; height: 32px;
+    background: var(--orange);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+  }
+
+  /* Map mockup */
+  .map-area {
+    background: #1a2540;
+    border-radius: 16px;
+    height: 130px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  /* Fake road lines */
+  .map-area::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(transparent 49%, rgba(79,142,247,0.15) 49%, rgba(79,142,247,0.15) 51%, transparent 51%),
+      linear-gradient(90deg, transparent 39%, rgba(79,142,247,0.1) 39%, rgba(79,142,247,0.1) 41%, transparent 41%),
+      linear-gradient(90deg, transparent 69%, rgba(79,142,247,0.12) 69%, rgba(79,142,247,0.12) 71%, transparent 71%);
+  }
+
+  .map-dot-origin {
+    position: absolute;
+    width: 10px; height: 10px;
+    background: var(--blue);
+    border-radius: 50%;
+    left: 40%; top: 50%;
+    transform: translate(-50%,-50%);
+    box-shadow: 0 0 0 6px rgba(79,142,247,0.2);
+  }
+
+  .map-dot-dest {
+    position: absolute;
+    width: 10px; height: 10px;
+    background: var(--orange);
+    border-radius: 50%;
+    left: 70%; top: 35%;
+    transform: translate(-50%,-50%);
+    box-shadow: 0 0 0 6px rgba(255,107,53,0.2);
+  }
+
+  .map-route {
+    position: absolute;
+    left: 40%; top: 50%;
+    width: 32%; height: 20%;
+    border: 2px dashed rgba(79,142,247,0.5);
+    border-radius: 0 8px 0 0;
+    border-left: none; border-bottom: none;
+  }
+
+  .tracking-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .tc-top {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .tc-id { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--blue-lt); }
+  .tc-status { font-size: 9px; background: rgba(34,197,94,0.15); color: var(--green); padding: 3px 8px; border-radius: 100px; font-weight: 700; }
+
+  .tc-label { font-size: 11px; font-weight: 600; margin-bottom: 4px; }
+  .tc-sub   { font-size: 9px; color: var(--gray); }
+
+  .progress-bar-wrap { height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px; margin-top: 10px; }
+  .progress-bar      { height: 100%; background: var(--green); border-radius: 2px; width: 72%; }
+
+  .nav-row-sm {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .nav-dot {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+
+  .nav-dot.active { background: rgba(79,142,247,0.2); }
+
+  /* ── FEATURES ── */
+  .features {
+    padding: 96px 6%;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .features-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 56px;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--blue-lt);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .feature-card {
+    background: var(--surface);
+    padding: 36px 32px;
+    transition: background 0.3s;
+  }
+
+  .feature-card:hover { background: var(--card); }
+
+  .feature-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  .fi-blue   { background: rgba(79,142,247,0.15); }
+  .fi-orange { background: rgba(255,107,53,0.15); }
+  .fi-green  { background: rgba(34,197,94,0.15);  }
+
+  .feature-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+  .feature-desc  { font-size: 13px; color: var(--gray); line-height: 1.65; }
+
+  /* ── TECH STACK ── */
+  .tech-section {
+    background: var(--surface);
+    padding: 64px 6%;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tech-inner {
+    max-width: 1300px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 2fr;
+    gap: 64px; align-items: center;
+  }
+
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .tech-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+
+  .tech-item:hover { border-color: rgba(79,142,247,0.4); }
+
+  .tech-emoji { font-size: 26px; margin-bottom: 8px; }
+  .tech-name  { font-size: 12px; font-weight: 600; color: var(--white); }
+  .tech-type  { font-size: 10px; color: var(--gray); margin-top: 2px; }
+
+  /* ── SCREENS STRIP ── */
+  .screens-strip {
+    padding: 80px 6%;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  .screens-label { text-align: center; margin-bottom: 48px; }
+
+  .screens-row {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .screen-thumb {
+    width: 160px;
+    background: var(--card);
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    padding: 12px;
+    flex-shrink: 0;
+    transition: transform 0.3s;
+    cursor: default;
+  }
+
+  .screen-thumb:hover { transform: translateY(-8px); }
+
+  .st-header {
+    height: 8px;
+    background: var(--blue);
+    border-radius: 4px;
+    margin-bottom: 10px;
+    opacity: 0.6;
+  }
+
+  .st-card {
+    height: 60px;
+    background: var(--surface);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+
+  .st-label {
+    text-align: center;
+    font-size: 10px;
+    color: var(--gray);
+    margin-top: 12px;
+    font-weight: 600;
+  }
+
+  /* Footer */
+  .footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 40px 6%;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+  }
+
+  .footer-app { font-weight: 700; font-size: 16px; }
+  .footer-app span { color: var(--orange); }
+  .footer-meta { font-size: 12px; color: var(--gray); }
+  .footer-cc   { font-size: 11px; color: rgba(107,126,160,0.5); }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+    .phone-secondary { display: none; }
+    .features-grid { grid-template-columns: 1fr; }
+    .tech-inner { grid-template-columns: 1fr; }
+    .meta-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon">🚚</div>
+    <div class="logo-text">Delivery<span>Go</span></div>
+  </div>
+  <div class="nav-badge">App Development · 2026</div>
+</nav>
+
+<!-- ── HERO ── -->
+<div style="background:var(--bg); padding:0;">
+  <div class="hero">
+    <div class="hero-left" style="position:relative;z-index:1;">
+      <div class="hero-eyebrow">
+        <span>📱</span> Cross-Platform Mobile App
+      </div>
+      <h1 class="hero-title">
+        Real-Time<br>
+        Delivery<br>
+        <span class="accent">Tracking.</span>
+      </h1>
+      <p class="hero-desc">
+        DeliveryGo is a cross-platform logistics app built for Ugandan SMEs — enabling businesses to assign, track, and manage deliveries in real time with live GPS, proof-of-delivery, and driver analytics.
+      </p>
+      <div class="meta-row">
+        <div class="meta-item">
+          <div class="meta-value">Android</div>
+          <div class="meta-label">+ iOS</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-value">Flutter</div>
+          <div class="meta-label">Framework</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-value">8 Wks</div>
+          <div class="meta-label">Timeline</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phones-area" style="position:relative;z-index:1;">
+      <!-- Main phone -->
+      <div class="phone phone-main">
+        <div class="phone-notch"></div>
+
+        <div class="screen-header">
+          <div>
+            <div class="screen-greeting">Good morning,</div>
+            <div class="screen-name">James 👋</div>
+          </div>
+          <div class="avatar-sm">JO</div>
+        </div>
+
+        <!-- Map -->
+        <div class="map-area">
+          <div class="map-dot-origin"></div>
+          <div class="map-dot-dest"></div>
+          <div class="map-route"></div>
+        </div>
+
+        <!-- Tracking card -->
+        <div class="tracking-card">
+          <div class="tc-top">
+            <div class="tc-id">#DG-20240509</div>
+            <div class="tc-status">● In Transit</div>
+          </div>
+          <div class="tc-label">Nakasero Market → Kololo</div>
+          <div class="tc-sub">ETA: 12 minutes · Driver: David K.</div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar"></div>
+          </div>
+        </div>
+
+        <!-- Quick stats -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+          <div style="background:rgba(79,142,247,0.1);border:1px solid rgba(79,142,247,0.2);border-radius:10px;padding:10px;text-align:center;">
+            <div style="font-size:16px;font-weight:700;color:var(--blue-lt);">14</div>
+            <div style="font-size:9px;color:var(--gray);">Active Orders</div>
+          </div>
+          <div style="background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);border-radius:10px;padding:10px;text-align:center;">
+            <div style="font-size:16px;font-weight:700;color:var(--green);">98%</div>
+            <div style="font-size:9px;color:var(--gray);">Delivered</div>
+          </div>
+        </div>
+
+        <!-- Bottom nav -->
+        <div class="nav-row-sm">
+          <div class="nav-dot active">🏠</div>
+          <div class="nav-dot">📦</div>
+          <div class="nav-dot">📍</div>
+          <div class="nav-dot">👤</div>
+        </div>
+      </div>
+
+      <!-- Secondary phone -->
+      <div class="phone phone-secondary">
+        <div class="phone-notch"></div>
+        <div style="margin-bottom:12px;">
+          <div style="font-size:12px;font-weight:700;margin-bottom:12px;">My Deliveries</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="background:var(--card);border-radius:10px;padding:10px;border:1px solid var(--border);">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--blue-lt);">#DG-001</div>
+                <div style="font-size:8px;background:rgba(34,197,94,0.15);color:var(--green);padding:2px 6px;border-radius:4px;">✓ Done</div>
+              </div>
+              <div style="font-size:10px;font-weight:600;">Centenary Bank, Kampala</div>
+            </div>
+            <div style="background:var(--card);border-radius:10px;padding:10px;border:1px solid rgba(255,107,53,0.2);">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--blue-lt);">#DG-002</div>
+                <div style="font-size:8px;background:rgba(255,107,53,0.15);color:var(--orange);padding:2px 6px;border-radius:4px;">● Live</div>
+              </div>
+              <div style="font-size:10px;font-weight:600;">Acacia Mall, Kololo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FEATURES ── -->
+<div class="features">
+  <div class="features-header">
+    <div>
+      <div class="section-label">// Features</div>
+      <h2 class="section-title">Everything a<br>logistics business needs</h2>
+    </div>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon fi-blue">📍</div>
+      <div class="feature-title">Live GPS Tracking</div>
+      <p class="feature-desc">Real-time driver location on an interactive map. Customers receive live updates via SMS and in-app notifications with accurate ETAs.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon fi-orange">📦</div>
+      <div class="feature-title">Order Management</div>
+      <p class="feature-desc">Create, assign, and manage delivery orders from a central dashboard. Supports bulk imports via CSV and WhatsApp order integration.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon fi-green">✅</div>
+      <div class="feature-title">Proof of Delivery</div>
+      <p class="feature-desc">Drivers capture recipient signature, photo, or OTP on delivery. All evidence stored securely and accessible from the admin dashboard.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon fi-orange">📊</div>
+      <div class="feature-title">Driver Analytics</div>
+      <p class="feature-desc">Performance scorecards for every driver — delivery rate, average speed, on-time percentage, and customer rating history.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon fi-blue">💳</div>
+      <div class="feature-title">Mobile Money</div>
+      <p class="feature-desc">Integrated MTN Mobile Money and Airtel Money for COD collections. Automated reconciliation and daily settlement reports.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon fi-green">🔔</div>
+      <div class="feature-title">Smart Notifications</div>
+      <p class="feature-desc">Automated SMS and push alerts at every delivery milestone — dispatched, nearby, delivered, and failed attempt alerts.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── TECH STACK ── -->
+<div class="tech-section">
+  <div class="tech-inner">
+    <div>
+      <div class="section-label">// Tech Stack</div>
+      <h2 class="section-title" style="font-size:32px;">Built with the<br>right tools</h2>
+      <p style="font-size:14px;color:var(--gray);margin-top:16px;line-height:1.7;">
+        Flutter was chosen for its single codebase across Android and iOS. Firebase handles real-time data sync, authentication, and push notifications.
+      </p>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-item"><div class="tech-emoji">💙</div><div class="tech-name">Flutter</div><div class="tech-type">Framework</div></div>
+      <div class="tech-item"><div class="tech-emoji">🔥</div><div class="tech-name">Firebase</div><div class="tech-type">Backend</div></div>
+      <div class="tech-item"><div class="tech-emoji">🗺️</div><div class="tech-name">Google Maps</div><div class="tech-type">Maps API</div></div>
+      <div class="tech-item"><div class="tech-emoji">💬</div><div class="tech-name">Twilio SMS</div><div class="tech-type">Notifications</div></div>
+      <div class="tech-item"><div class="tech-emoji">💳</div><div class="tech-name">MTN MoMo</div><div class="tech-type">Payments</div></div>
+      <div class="tech-item"><div class="tech-emoji">📊</div><div class="tech-name">Mixpanel</div><div class="tech-type">Analytics</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── APP SCREENS ── -->
+<div class="screens-strip">
+  <div class="screens-label">
+    <div class="section-label" style="text-align:center;">// App Screens</div>
+    <h2 class="section-title" style="text-align:center;font-size:28px;">7 Core Screens</h2>
+  </div>
+  <div class="screens-row">
+    <div class="screen-thumb">
+      <div class="st-header"></div>
+      <div class="st-card"></div>
+      <div class="st-label">Dashboard</div>
+    </div>
+    <div class="screen-thumb">
+      <div class="st-header" style="background:var(--orange);"></div>
+      <div style="height:80px;background:var(--surface);border-radius:8px;margin-bottom:8px;"></div>
+      <div class="st-label">Live Map</div>
+    </div>
+    <div class="screen-thumb">
+      <div class="st-header" style="background:var(--green);"></div>
+      <div class="st-card"></div>
+      <div class="st-card"></div>
+      <div class="st-label">Orders</div>
+    </div>
+    <div class="screen-thumb">
+      <div style="height:40px;background:rgba(79,142,247,0.2);border-radius:8px;margin-bottom:8px;"></div>
+      <div class="st-card"></div>
+      <div class="st-label">Driver App</div>
+    </div>
+    <div class="screen-thumb">
+      <div class="st-header" style="background:var(--orange);width:60%;"></div>
+      <div class="st-card"></div>
+      <div class="st-label">Analytics</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="footer-app">Delivery<span>Go</span></div>
+  <div class="footer-meta">App Development · Flutter + Firebase · 2026</div>
+  <div class="footer-cc">A CodeCanvas Project · elijahenrique8@gmail.com</div>
+</footer>
+
+</body>
+</html>
